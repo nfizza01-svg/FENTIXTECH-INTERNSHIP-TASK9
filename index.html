@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration System</title>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="container py-5 app-container">
+        <div class="text-center mb-5 header-section">
+            <h1 class="display-4 fw-bold gradient-text">Student Portal</h1>
+            <p class="text-muted">Register and manage student information seamlessly</p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Form Section -->
+            <div class="col-lg-4">
+                <div class="card glass-card h-100">
+                    <div class="card-body p-4">
+                        <h4 class="card-title mb-4 fw-semibold" id="formTitle">New Registration</h4>
+                        
+                        <form id="registrationForm" novalidate>
+                            <!-- Hidden input to track if we are editing an existing record -->
+                            <input type="hidden" id="studentId">
+                            
+                            <div class="mb-3 position-relative">
+                                <label for="fullName" class="form-label">Full Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-regular fa-user"></i></span>
+                                    <input type="text" class="form-control" id="fullName" placeholder="e.g. Jane Doe">
+                                </div>
+                                <div class="invalid-feedback" id="nameError">Please enter a valid full name.</div>
+                            </div>
+
+                            <div class="mb-3 position-relative">
+                                <label for="email" class="form-label">Email Address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-regular fa-envelope"></i></span>
+                                    <input type="email" class="form-control" id="email" placeholder="e.g. jane@example.com">
+                                </div>
+                                <div class="invalid-feedback" id="emailError">Please enter a valid email address.</div>
+                            </div>
+
+                            <div class="mb-3 position-relative">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-phone"></i></span>
+                                    <input type="tel" class="form-control" id="phone" placeholder="e.g. 1234567890">
+                                </div>
+                                <div class="invalid-feedback" id="phoneError">Please enter a valid 10-digit phone number.</div>
+                            </div>
+
+                            <div class="mb-4 position-relative">
+                                <label for="course" class="form-label">Course Name</label>
+                                <div class="input-group">
+                                    <span class="input-group-text"><i class="fa-solid fa-book"></i></span>
+                                    <select class="form-select" id="course">
+                                        <option value="" selected disabled>Select a course...</option>
+                                        <option value="Computer Science">Computer Science</option>
+                                        <option value="Information Technology">Information Technology</option>
+                                        <option value="Data Science">Data Science</option>
+                                        <option value="Software Engineering">Software Engineering</option>
+                                        <option value="Cybersecurity">Cybersecurity</option>
+                                    </select>
+                                </div>
+                                <div class="invalid-feedback" id="courseError">Please select a course.</div>
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-primary btn-glow" id="submitBtn">
+                                    <i class="fa-solid fa-user-plus me-2"></i>Register Student
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary d-none" id="cancelEditBtn">
+                                    Cancel Edit
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="col-lg-8">
+                <div class="card glass-card h-100">
+                    <div class="card-body p-4 d-flex flex-column">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h4 class="card-title fw-semibold mb-0">Registered Students</h4>
+                            <span class="badge rounded-pill bg-primary px-3 py-2" id="studentCount">0 Students</span>
+                        </div>
+                        
+                        <div class="table-responsive flex-grow-1">
+                            <table class="table table-hover align-middle custom-table" id="studentsTable">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Contact Info</th>
+                                        <th scope="col">Course</th>
+                                        <th scope="col" class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tableBody">
+                                    <!-- Table rows will be dynamically injected here -->
+                                    <tr id="emptyStateRow">
+                                        <td colspan="4" class="text-center py-5 text-muted">
+                                            <div class="empty-state">
+                                                <i class="fa-solid fa-users fa-3x mb-3 text-secondary opacity-50"></i>
+                                                <h5>No students registered yet</h5>
+                                                <p class="mb-0">Fill out the form to add a new student.</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>
